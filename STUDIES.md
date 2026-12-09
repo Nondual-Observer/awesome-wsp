@@ -39,6 +39,7 @@
 
 - [WeightBench: Evaluating Language Models as Weight-Space Programmers](https://arxiv.org/abs/2611.18553) · *Aayush Marasini et al., 2026*. The five tracks cover 42 tasks, so the per-track scores and attempted-task counts matter when comparing agents. [Task registry and harness](https://github.com/Aayush-Marasini/WeightBench)
 - [IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection](https://arxiv.org/abs/2611.08647) · *Chris von Csefalvay et al., 2026*. A separate validator reapplies each candidate edit and tests both the requested behavior and preservation of other capabilities across ten text-editing objectives.
+- [Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/abs/2612.04093v1) · *Lang Gao et al., 2026*. LLM editors change the weights of 65 faulty domain classifiers, and a pass requires fixing the targeted fault while keeping accuracy on other inputs; labeled examples, tool access and fault disclosure are varied. [Code and data](https://github.com/HeartyHaven/Bench-DoReMi)
 
 When comparing results, check what the programmer could see before submission. Writing weights once from a task description, revising them against validation scores, and inspecting a running checkpoint give the programmer different amounts of information. For an edit, look for both a held-out test of the new behavior and a test of what the original network could already do.
 
@@ -56,7 +57,7 @@ When comparing results, check what the programmer could see before submission. W
 
 - [Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries](https://arxiv.org/abs/2611.34612v1) · *Lin Yao, 2026*. Giving a deterministic router and a 27B language model the same editing operators isolates the contribution of operator selection.
 
-- [Weight-Space Audit of MIT-p50c and DNA Weight Editing (SGNE-CC) on Qwen3.5-0.8B at a 32,768-Token Generation Limit](https://doi.org/10.5281/zenodo.24235218) · *Igor M. Zhuk, 2026*. Re-testing the MIT-p50c Qwen3.5-0.8B patch under greedy decoding without presence penalty separates sampling effects from weight edits, while a norm-preserving rotation of `down_proj`, `out_proj`, and one GatedDeltaNet gate row preserves greedy accuracy at 32k tokens. [Code and traces](https://github.com/Nondual-Observer/dna-weight-editing)
+- [Weight-Space Audit of MIT-p50c and DNA Weight Editing (SGNE-CC) on Qwen3.5-0.8B at a 32,768-Token Generation Limit](https://doi.org/10.5281/zenodo.24235218) · *Igor M. Zhuk, 2026*. On a stratified 100-problem MATH-500 sample with greedy decoding, no presence penalty and a 32,768-token limit, Zhuk reports 3/100 correct for base Qwen3.5-0.8B, 4/100 for MIT-p50c and 44/100 for SGNE-CC, which rotates weight columns and edits one gate row. [Code and traces](https://github.com/Nondual-Observer/dna-weight-editing)
 
 ## Editing language and vision models
 
@@ -76,7 +77,7 @@ When comparing results, check what the programmer could see before submission. W
 
 - [Reparameterizing Your Object Detectors for Weight Space Programming](https://arxiv.org/abs/2611.29882v1) · *Chien-Yao Wang, 2026*. Expanding and folding detector layers tests how the choice of parameterization affects edits across 17 detectors, including settings that preserve inference cost. [Repository](https://github.com/WongKinYiu/ODWSP)
 
-- [SGNE-CC v2: Editing 205 Weight Columns in DeepSeek-R1-Distill-Qwen-1.5B Improves Greedy Accuracy and Reduces Unfinished Responses](https://doi.org/10.5281/zenodo.24398165) · *Igor M. Zhuk, 2026*. Rotating 205 MLP `down_proj` columns without changing column norms raises pooled greedy accuracy from 60.5% to 69.5% and cuts unfinished responses from 28.9% to 3.9% across 1,054 evaluation prompts at 32k tokens. [Code and traces](https://github.com/Nondual-Observer/deepseek-r1-1.5b-sgne-cc-v2)
+- [SGNE-CC v2: Editing 205 Weight Columns in DeepSeek-R1-Distill-Qwen-1.5B Improves Greedy Accuracy and Reduces Unfinished Responses](https://doi.org/10.5281/zenodo.24398165) · *Igor M. Zhuk, 2026*. After rotating 205 MLP `down_proj` columns, Zhuk reports pooled greedy accuracy rising from 60.5% to 69.5% across 1,054 prompts from five benchmarks at a 32,768-token limit, with responses missing a closing `</think>` tag falling from 305 to 41. [Code and traces](https://github.com/Nondual-Observer/deepseek-r1-1.5b-sgne-cc-v2)
 
 ## Control, games and verification
 
