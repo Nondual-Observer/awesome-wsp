@@ -39,6 +39,7 @@
 
 - [WeightBench: Evaluating Language Models as Weight-Space Programmers](https://arxiv.org/abs/2611.18553) · *Aayush Marasini et al., 2026*. The five tracks cover 42 tasks, so the per-track scores and attempted-task counts matter when comparing agents. [Task registry and harness](https://github.com/Aayush-Marasini/WeightBench)
 - [IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection](https://arxiv.org/abs/2611.08647) · *Chris von Csefalvay et al., 2026*. A separate validator reapplies each candidate edit and tests both the requested behavior and preservation of other capabilities across ten text-editing objectives.
+- [Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/abs/2612.04093v1) · *Lang Gao et al., 2026*. LLM editors change the weights of 65 faulty domain classifiers, and a pass requires fixing the targeted fault while keeping accuracy on other inputs; labeled examples, tool access and fault disclosure are varied. [Code and data](https://github.com/HeartyHaven/Bench-DoReMi)
 
 When comparing results, check what the programmer could see before submission. Writing weights once from a task description, revising them against validation scores, and inspecting a running checkpoint give the programmer different amounts of information. For an edit, look for both a held-out test of the new behavior and a test of what the original network could already do.
 
